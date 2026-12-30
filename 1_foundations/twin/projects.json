@@ -1,0 +1,79 @@
+{
+    "digital twin": {
+      "name": "Digital Twin",
+      "repo": "https://github.com/DilashaShakya/twin",
+      "stack": ["Python", "Gradio", "OpenAI"],
+      "summary": "An AI chatbot on my portfolio that answers questions about my career and background."
+    },
+  
+    "portfolio": {
+      "name": "Portfolio",
+      "repo": "https://github.com/DilashaShakya/portfolio",
+      "stack": ["React", "TypeScript"],
+      "summary": "My personal portfolio site showcasing my projects, experience, and work."
+    },
+  
+    "whynot": {
+      "name": "WhyNot",
+      "repo": "https://github.com/DilashaShakya/WhyNot",
+      "stack": ["Ruby on Rails", "React", "PostgreSQL", "OpenAI API"],
+      "summary": "An AI-powered resume analyzer that provides job-specific feedback and recommendations."
+    },
+  
+    "canvasflow": {
+      "name": "CanvasFlow",
+      "repo": "https://github.com/DilashaShakya/CanvasFlow",
+      "stack": ["Next.js", "TypeScript", "Redis", "WebSockets"],
+      "summary": "A real-time collaborative whiteboard application."
+    },
+  
+    "manufacturing-ai-assistant": {
+      "name": "Manufacturing AI Assistant",
+      "repo": "https://github.com/Nahomatnafu/kuldeep-chatbot",
+      "stack": ["Python", "Flask", "LangChain", "ChromaDB"],
+      "summary": "An AI assistant that answers questions about manufacturing manuals and uploaded documents."
+    },
+
+    "memory-game": {
+        "name": "Memory Game",
+        "repo": "https://github.com/DilashaShakya/MemoryGame",
+        "stack": ["Next.js", "React", "JavaScript", "Tailwind CSS"],
+        "summary": "An emoji memory game where you flip and match shuffled card pairs before a 30-second timer runs out."
+    },
+
+    "summarizer-buddy": {
+        "name": "SummarizerBuddy",
+        "repo": "https://github.com/DilashaShakya/SummarizerBuddy",
+        "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express", "OpenAI API"],
+        "summary": "An AI tool that summarizes pasted text at different lengths and reading levels, and answers questions about it using RAG."
+    },
+
+    "know-your-document": {
+  "name": "Know Your Document",
+  "repo": "https://github.com/DilashaShakya/Know-your-Document-RAG-application",
+  "stack": ["Python", "Streamlit", "Gemini API", "scikit-learn"],
+  "summary": "A RAG chatbot that answers questions from government documents (tax, DMV, public services) and from PDFs, DOCX, or TXT files you upload."
+},
+
+"attrition-predictor": {
+  "name": "Attrition Predictor",
+  "repo": "https://github.com/DilashaShakya/Attrition-Predictor-ML",
+  "stack": ["Python", "scikit-learn", "XGBoost", "FastAPI", "Next.js", "TypeScript"],
+  "summary": "An end-to-end ML project that predicts employee attrition, with a Random Forest model (85.85% accuracy) served through a FastAPI backend and a Next.js dashboard."
+},
+
+"beacon": {
+  "name": "Beacon",
+  "repo": "https://github.com/DilashaShakya/MaverickTeam-2-CCSC-Hackathon-2025",
+  "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI"],
+  "summary": "An academic advising tool built at the CCSC Hackathon 2025, with course planning for students and conflict analysis for advisors."
+},
+
+"mini-projects": {
+  "name": "Mini Projects",
+  "repo": "https://github.com/DilashaShakya/miniProjects",
+  "stack": ["Next.js", "React", "JavaScript", "Tailwind CSS"],
+  "summary": "A collection of small React apps (calculator, tic-tac-toe, and a to-do list), each on its own route."
+}
+
+  }

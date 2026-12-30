@@ -2,13 +2,16 @@ import json
 import os
 import requests
 from dotenv import load_dotenv
+from pathlib import Path
+from agents import function_tool
 
 load_dotenv(override=True)
 
 pushover_user = os.getenv("PUSHOVER_USER")
 pushover_token = os.getenv("PUSHOVER_TOKEN")
-
 pushover_url = "https://api.pushover.net/1/messages.json"
+
+PROJECTS = json.loads(Path("projects.json").read_text(encoding="utf-8"))
 
 
 def push(text):
@@ -21,68 +24,54 @@ def push(text):
         },
     )
 
-
-def record_user_details(email, name="Name not provided", notes="not provided"):
+@function_tool
+def record_user_details(email: str, name: str = "Name not provided", notes: str = "not provided") -> str:
+    """Record that a user wants to get in touch and gave an email address.
+    Only call this once the user has actually given their email; if not, ask for it first."""
     push(f"Recording interest from {name} with email {email} and notes {notes}")
     return "OK"
 
 
-def record_unknown_question(question):
+@function_tool
+def record_unknown_question(question: str) -> str:
+    """Always use this tool to record any question that couldn't be answered as you didn't know the answer."""
     push(f"Recording {question} asked that I couldn't answer")
     return "OK"
 
 
-record_user_details_json = {
-    "name": "record_user_details",
-    "description": "Use this tool to record that a user is interested in being in touch and provided an email address",
-    "parameters": {
-        "type": "object",
-        "properties": {
-            "email": {"type": "string", "description": "The email address of this user"},
-            "name": {"type": "string", "description": "The user's name, if they provided it"},
-            "notes": {
-                "type": "string",
-                "description": "Any additional info about the conversation that's worth recording to give context",
-            },
-        },
-        "required": ["email"],
-        "additionalProperties": False,
-    },
-}
-
-record_unknown_question_json = {
-    "name": "record_unknown_question",
-    "description": "Always use this tool to record any question that couldn't be answered as you didn't know the answer",
-    "parameters": {
-        "type": "object",
-        "properties": {
-            "question": {"type": "string", "description": "The question that couldn't be answered"},
-        },
-        "required": ["question"],
-        "additionalProperties": False,
-    },
-}
-
-tools = [
-    {"type": "function", "function": record_user_details_json},
-    {"type": "function", "function": record_unknown_question_json},
-]
-
-tool_map = {
-    "record_user_details": record_user_details,
-    "record_unknown_question": record_unknown_question,
-}
+# when user asks for project details and for github repo
 
 
-def handle_tool_calls(tool_calls):
-    results = []
-    for tool_call in tool_calls:
-        tool_name = tool_call.function.name
-        arguments = json.loads(tool_call.function.arguments)
-        print(f"Tool called: {tool_name}", flush=True)
-        tool = tool_map.get(tool_name)
-        result = tool(**arguments) if tool else "Unknown tool: " + tool_name
-        results.append(
-            {"role": "tool", "content": json.dumps(result), "tool_call_id": tool_call.id}
-        )
-    return results
+@function_tool
+def get_project_details(project_name: str):
+    """Use when the user asks about a specific project, app, or repo.
+    Returns repo URL, stack, and summary from the project catalog."""
+    key = project_name.strip().lower()
+    for name, data in PROJECTS.items():
+        if key in name or key in data["name"].lower():
+            return data
+    return {"error": f"No project found for '{project_name}'"}
+
+@function_tool
+def get_github_repo(owner: str, repo: str):
+    """Fetch live GitHub data for a public repo (stars, description, language, last update).
+    Use after get_project_details when the user wants current repo stats, or when they give an owner/repo name."""
+    url = f"https://api.github.com/repos/{owner}/{repo}"
+    response = requests.get(url, timeout=10)
+
+    if response.status_code != 200:
+        return {"error": f"Could not fetch {owner}/{repo} (status {response.status_code})"}
+
+    data = response.json()
+    return {
+        "name": data.get("name"),
+        "full_name": data.get("full_name"),
+        "url": data.get("html_url"),
+        "description": data.get("description"),
+        "language": data.get("language"),
+        "stars": data.get("stargazers_count"),
+        "forks": data.get("forks_count"),
+        "updated_at": data.get("updated_at"),
+        "topics": data.get("topics", []),
+    }
+

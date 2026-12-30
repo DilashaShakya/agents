@@ -31,4 +31,4 @@ You are provided with a detailed report. Use your tool to send an email, convert
 a clean, well presented HTML email with an appropriate subject line.
 """
 
-email_agent = Agent(name="Email Agent", instructions=INSTRUCTIONS, tools=[send_email_tool], model=MODEL_NAME, model_settings=settings)
+email_agent = Agent(name="Email_Agent", instructions=INSTRUCTIONS, tools=[send_email_tool], model=MODEL_NAME, model_settings=settings)

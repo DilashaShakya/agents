@@ -6,7 +6,9 @@ You type a topic. The app plans a few searches, reads the results, writes a repo
 
 ## Demo
 
-A demo will be added here.
+Watch the demo below.
+
+https://github.com/user-attachments/assets/04dbfbb1-7919-4aa2-8293-419f6d9cd606
 
 ## How it works
 
